@@ -156,11 +156,19 @@
       <path class="svg-flow-line" d="M -60,680 C 280,540 580,730 940,560 C 1180,440 1340,580 1520,490" fill="none" stroke="url(#flowGradB)" stroke-width="1.8" />
     </svg>
 
-    <!-- 4. 主内容区：左侧 3D 悬浮图表空间画廊 + 右侧玻璃拟态登录舱 -->
-    <div class="relative z-10 w-full max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+    <!-- 4. 主内容区：科技感外边框容器包裹 左侧 3D 悬浮图表空间画廊 + 右侧拉高版玻璃拟态登录舱 -->
+    <div class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="relative rounded-[2rem] border-2 border-indigo-200/85 bg-white/50 backdrop-blur-md p-6 sm:p-8 lg:p-10 shadow-[0_24px_80px_-20px_rgba(79,70,229,0.18)]">
+        <!-- 四角科技感 L 型边框装饰 -->
+        <span class="pointer-events-none absolute -top-[2px] -left-[2px] w-7 h-7 border-t-[3px] border-l-[3px] border-indigo-500 rounded-tl-[2rem]"></span>
+        <span class="pointer-events-none absolute -top-[2px] -right-[2px] w-7 h-7 border-t-[3px] border-r-[3px] border-sky-500 rounded-tr-[2rem]"></span>
+        <span class="pointer-events-none absolute -bottom-[2px] -left-[2px] w-7 h-7 border-b-[3px] border-l-[3px] border-sky-500 rounded-bl-[2rem]"></span>
+        <span class="pointer-events-none absolute -bottom-[2px] -right-[2px] w-7 h-7 border-b-[3px] border-r-[3px] border-indigo-500 rounded-br-[2rem]"></span>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
       
       <!-- 左侧：3D 空间数据可视化舞台 -->
-      <div class="hidden lg:flex lg:col-span-7 flex-col space-y-6 pr-4 perspective-stage">
+      <div class="hidden lg:flex lg:col-span-7 flex-col justify-center space-y-6 pr-2 perspective-stage">
         <div class="inline-flex items-center space-x-2.5 px-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-indigo-200/80 shadow-sm w-fit">
           <span class="w-2 h-2 rounded-full bg-indigo-600 animate-ping"></span>
           <span class="text-[11px] font-extrabold text-indigo-700 tracking-wider">3D DYNAMIC LINE ENGINE • 108+ PRO TEMPLATES</span>
@@ -242,70 +250,76 @@
         </div>
       </div>
 
-      <!-- 右侧：浅色 3D 悬浮玻璃登录舱 -->
-      <div class="lg:col-span-5">
-        <div class="bg-white/90 backdrop-blur-2xl border border-white rounded-3xl p-8 shadow-[0_25px_60px_-15px_rgba(79,70,229,0.18)] relative overflow-hidden">
+      <!-- 右侧：浅色 3D 悬浮玻璃登录舱（拉高布局） -->
+      <div class="lg:col-span-5 flex">
+        <div class="w-full min-h-[490px] bg-white/95 backdrop-blur-2xl border border-indigo-100/90 rounded-3xl px-8 py-9 sm:px-9 sm:py-10 shadow-[0_25px_60px_-15px_rgba(79,70,229,0.20)] relative overflow-hidden flex flex-col justify-between">
           <!-- 顶部流光细线 -->
           <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-indigo-600 via-sky-500 to-cyan-400"></div>
 
-          <div class="flex items-center justify-between mb-6">
-            <div class="flex items-center space-x-3">
-              <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-sky-400 flex items-center justify-center text-white shadow-lg shadow-indigo-200">
-                <i data-lucide="bar-chart-big" class="w-5 h-5"></i>
+          <div>
+            <div class="flex items-center justify-between mb-8">
+              <div class="flex items-center space-x-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-sky-400 flex items-center justify-center text-white shadow-lg shadow-indigo-200">
+                  <i data-lucide="bar-chart-big" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <h2 class="text-xl font-black text-slate-900">工作台安全认证</h2>
+                  <p class="text-xs text-slate-400 mt-0.5">选择授权账号进入可视化工作台</p>
+                </div>
               </div>
+              <span class="text-[10px] font-mono font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">3D CANVAS</span>
+            </div>
+
+            <form id="login-cover-form" onsubmit="handleUserLogin(event)" class="space-y-6">
+              <!-- 下拉框方式选择账号 -->
               <div>
-                <h2 class="text-lg font-black text-slate-900">工作台安全认证</h2>
-                <p class="text-xs text-slate-400">选择授权账号进入可视化工作台</p>
+                <label for="login-account-select" class="block text-xs font-bold text-slate-700 mb-2">登录账号</label>
+                <div class="relative">
+                  <i data-lucide="user-check" class="w-4 h-4 text-indigo-600 absolute left-3.5 top-3.5 pointer-events-none"></i>
+                  <select id="login-account-select" onchange="document.getElementById('login-error-msg').classList.add('hidden')" class="w-full pl-10 pr-9 py-3 text-sm font-bold text-slate-800 bg-slate-50/90 hover:bg-white border border-slate-200/90 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition appearance-none cursor-pointer shadow-2xs">
+                    <option value="10086">10086（主账号 / 管理员）</option>
+                    <option value="Test-1">Test-1（子账号 / 业务分析师）</option>
+                  </select>
+                  <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 absolute right-3 top-3.5 pointer-events-none"></i>
+                </div>
               </div>
-            </div>
-            <span class="text-[10px] font-mono font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">3D CANVAS</span>
-          </div>
 
-          <form id="login-cover-form" onsubmit="handleUserLogin(event)" class="space-y-4">
-            <!-- 下拉框方式选择账号 -->
-            <div>
-              <label for="login-account-select" class="block text-xs font-bold text-slate-700 mb-1.5">登录账号</label>
-              <div class="relative">
-                <i data-lucide="user-check" class="w-4 h-4 text-indigo-600 absolute left-3.5 top-3 pointer-events-none"></i>
-                <select id="login-account-select" onchange="document.getElementById('login-error-msg').classList.add('hidden')" class="w-full pl-10 pr-9 py-2.5 text-sm font-bold text-slate-800 bg-slate-50/90 hover:bg-white border border-slate-200/90 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition appearance-none cursor-pointer shadow-2xs">
-                  <option value="10086">10086（主账号 / 管理员）</option>
-                  <option value="Test-1">Test-1（子账号 / 业务分析师）</option>
-                </select>
-                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 absolute right-3 top-3 pointer-events-none"></i>
+              <!-- 密码脱敏输入框 -->
+              <div>
+                <label for="login-password-input" class="block text-xs font-bold text-slate-700 mb-2">登录密码（已脱敏保护）</label>
+                <div class="relative">
+                  <i data-lucide="key-round" class="w-4 h-4 text-indigo-500 absolute left-3.5 top-3.5 pointer-events-none"></i>
+                  <input type="password" id="login-password-input" autocomplete="current-password" placeholder="••••••••" class="w-full pl-10 pr-10 py-3 text-sm font-mono tracking-widest text-slate-800 bg-slate-50/90 border border-slate-200/90 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition shadow-2xs" required>
+                  <button type="button" onclick="toggleLoginPasswordVisibility()" class="absolute right-3 top-3 p-0.5 text-slate-400 hover:text-indigo-600 rounded transition" title="切换密码明文/脱敏显示">
+                    <i id="login-eye-icon" data-lucide="eye" class="w-4 h-4"></i>
+                  </button>
+                </div>
               </div>
-            </div>
 
-            <!-- 密码脱敏输入框 -->
-            <div>
-              <label for="login-password-input" class="block text-xs font-bold text-slate-700 mb-1.5">登录密码（已脱敏保护）</label>
-              <div class="relative">
-                <i data-lucide="key-round" class="w-4 h-4 text-indigo-500 absolute left-3.5 top-3 pointer-events-none"></i>
-                <input type="password" id="login-password-input" autocomplete="current-password" placeholder="••••••••" class="w-full pl-10 pr-10 py-2.5 text-sm font-mono tracking-widest text-slate-800 bg-slate-50/90 border border-slate-200/90 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition shadow-2xs" required>
-                <button type="button" onclick="toggleLoginPasswordVisibility()" class="absolute right-3 top-2.5 p-0.5 text-slate-400 hover:text-indigo-600 rounded transition" title="切换密码明文/脱敏显示">
-                  <i id="login-eye-icon" data-lucide="eye" class="w-4 h-4"></i>
+              <!-- 错误提示栏 -->
+              <div id="login-error-msg" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2.5 flex items-center space-x-1.5">
+                <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+                <span>账号或密码不正确，请重新输入</span>
+              </div>
+
+              <div class="pt-2">
+                <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-indigo-600 via-indigo-500 to-sky-500 hover:from-indigo-700 hover:to-sky-600 text-white text-sm font-bold rounded-xl shadow-lg shadow-indigo-200/90 flex items-center justify-center space-x-2 transition transform active:scale-[0.99]">
+                  <span>进入 ChartCraft 工作台</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
                 </button>
               </div>
-            </div>
+            </form>
+          </div>
 
-            <!-- 错误提示栏 -->
-            <div id="login-error-msg" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2 flex items-center space-x-1.5">
-              <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
-              <span>账号或密码不正确，请重新输入</span>
-            </div>
-
-            <button type="submit" class="w-full py-3 bg-gradient-to-r from-indigo-600 via-indigo-500 to-sky-500 hover:from-indigo-700 hover:to-sky-600 text-white text-sm font-bold rounded-xl shadow-lg shadow-indigo-200/90 flex items-center justify-center space-x-2 transition transform active:scale-[0.99]">
-              <span>进入 ChartCraft 工作台</span>
-              <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </button>
-          </form>
-
-          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+          <div class="mt-8 pt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
             <span class="flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1.5"></span>SSL 加密脱敏输入</span>
             <span class="font-mono text-slate-500">ECharts • IBCS • RAWGraphs</span>
           </div>
         </div>
       </div>
 
+        </div>
+      </div>
     </div>
   </div>
 
